@@ -1,0 +1,86 @@
+{
+  "rows_raw": 541909,
+  "profile": {
+    "missing_values": {
+      "InvoiceNo": 0,
+      "StockCode": 0,
+      "Description": 1454,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "UnitPrice": 0,
+      "CustomerID": 135080,
+      "Country": 0
+    },
+    "exact_duplicate_rows": 5268,
+    "cancelled_invoice_lines": 9288,
+    "price_le_zero": 2517,
+    "quantity_le_zero": 10624,
+    "date_range": [
+      "2010-12-01 08:26:00",
+      "2011-12-09 12:50:00"
+    ]
+  },
+  "rules": [
+    {
+      "rule": "Data types corrected (text trimmed/upper-cased, dates parsed, CustomerID -> integer)",
+      "rows_affected": 0
+    },
+    {
+      "rule": "Removed non-product StockCodes (postage, fees, manual adjustments, test codes)",
+      "rows_affected": 2916
+    },
+    {
+      "rule": "Removed invalid price (UnitPrice missing or <= 0)",
+      "rows_affected": 2500
+    },
+    {
+      "rule": "Removed invalid quantity (missing or zero)",
+      "rows_affected": 0
+    },
+    {
+      "rule": "Removed negative quantity on non-cancellation invoices (stock adjustments/write-offs)",
+      "rows_affected": 0
+    },
+    {
+      "rule": "Removed cancellation invoices (prefix 'C') carrying a positive quantity (inconsistent)",
+      "rows_affected": 0
+    },
+    {
+      "rule": "Removed duplicate transaction lines (same invoice, product, qty, price, date, customer)",
+      "rows_affected": 5259
+    },
+    {
+      "rule": "Product name standardised to the most frequent description per StockCode (207 StockCodes had several spellings); missing names filled from the same code, else 'UNKNOWN PRODUCT'",
+      "rows_affected": 0
+    },
+    {
+      "rule": "order_status derived: invoice prefix 'C' -> Cancelled, else Completed. The dataset cannot distinguish 'Returned' from 'Cancelled'; 'Returned' is available for newly entered orders only.",
+      "rows_affected": 8668
+    },
+    {
+      "rule": "Rows with missing CustomerID are KEPT (valid sales) but excluded from customer-level analytics",
+      "rows_affected": 131580
+    },
+    {
+      "rule": "Revenue = |Quantity| x UnitPrice x (1 - Discount%). Original data has no discount, so Discount is 0 for original rows.",
+      "rows_affected": 0
+    }
+  ],
+  "rows_clean": 531234,
+  "rows_rejected": 10675,
+  "clean_summary": {
+    "customers": 4362,
+    "products": 3817,
+    "invoices": 23195,
+    "countries": 38,
+    "cancelled_lines": 8668
+  },
+  "unsupported_fields": [
+    "Customer age",
+    "City",
+    "Product category",
+    "Payment method",
+    "Customer rating",
+    "Discount (original rows)"
+  ]
+}

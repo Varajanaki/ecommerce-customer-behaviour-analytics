@@ -1,0 +1,7 @@
+streamlit>=1.40
+pandas>=2.0
+numpy>=1.26
+plotly>=5.20
+psycopg2-binary>=2.9
+openpyxl>=3.1      # only needed by scripts/prepare_data.py (reads the raw .xlsx)
+tzdata             # IANA timezone data (Asia/Kolkata) on Windows
